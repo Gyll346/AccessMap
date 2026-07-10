@@ -22,17 +22,19 @@
             <i class="fas fa-user-gear"></i> Pengaturan
         </a>
 
-        <?php if ($role === 'admin' || $role === 'superadmin'): ?>
-        <div class="menu-label" style="margin-top:1rem;">Administrator</div>
+        <?php if ($role === 'admin' || $role === 'superadmin' || $role === 'manager'): ?>
+        <div class="menu-label" style="margin-top:1rem;"><?= $role === 'manager' ? 'Manager Menu' : 'Administrator' ?></div>
         <a href="<?= site_url('admin') ?>" class="<?= $page === 'admin_dashboard' ? 'active' : '' ?>">
-            <i class="fas fa-gauge-high"></i> Admin Dashboard
+            <i class="fas fa-gauge-high"></i> <?= $role === 'manager' ? 'Dashboard' : 'Admin Dashboard' ?>
         </a>
-        <a href="<?= site_url('admin/duplicate-verification') ?>" class="<?= $page === 'duplicate_verification' ? 'active' : '' ?>">
-            <i class="fas fa-code-branch"></i> Verifikasi Duplikasi
-        </a>
+        <?php if ($role !== 'manager'): ?>
+                <a href="<?= site_url('admin/duplicate-verification') ?>" class="<?= $page === 'duplicate_verification' ? 'active' : '' ?>">
+                    <i class="fas fa-robot"></i> Rekomendasi AI
+                </a>
         <a href="<?= site_url('admin/manage-reports') ?>" class="<?= $page === 'manage_reports' ? 'active' : '' ?>">
             <i class="fas fa-list-check"></i> Kelola Laporan
         </a>
+        <?php endif; ?>
         <a href="<?= site_url('admin/manage-users') ?>" class="<?= $page === 'manage_users' ? 'active' : '' ?>">
             <i class="fas fa-users"></i> Kelola Pengguna
         </a>

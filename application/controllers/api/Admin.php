@@ -14,7 +14,7 @@ class Admin extends CI_Controller {
     }
     
     public function dashboard() {
-        requireAdmin();
+        requireAdminOrManager();
         
         $reportStats = $this->report_model->getStats();
         $userStats = $this->user_model->getStats();
@@ -32,7 +32,7 @@ class Admin extends CI_Controller {
     }
     
     public function reports() {
-        requireAdmin();
+        requireAdminOrManager();
         
         $filters = [];
         if ($s = $this->input->get('status')) $filters['status'] = $s;
@@ -81,7 +81,7 @@ class Admin extends CI_Controller {
     }
     
     public function users() {
-        requireAdmin();
+        requireAdminOrManager();
         
         $page = max(1, $this->input->get('page') ?: 1);
         $limit = min(100, $this->input->get('limit') ?: 50);
@@ -107,7 +107,7 @@ class Admin extends CI_Controller {
     }
     
     public function update_user($id) {
-        requireAdmin();
+        requireAdminOrManager();
         
         $user = $this->user_model->get($id);
         if (!$user) $this->response->notFound('Pengguna tidak ditemukan');
@@ -150,7 +150,13 @@ class Admin extends CI_Controller {
     }
     
     public function export() {
-        requireAdmin();
+        // Use session-based auth instead of JWT
+        $CI =& get_instance();
+        $CI->load->library('session');
+        $role = $CI->session->userdata('role');
+        if (!in_array($role, ['admin', 'superadmin'])) {
+            $CI->response->unauthorized('Akses hanya untuk administrator');
+        }
         
         $filters = [];
         if ($s = $this->input->get('status')) $filters['status'] = $s;

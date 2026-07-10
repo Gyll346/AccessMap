@@ -15,12 +15,18 @@ class Reports extends CI_Controller {
     }
     
     public function index() {
-        $filters = ['status' => $this->input->get('status') ?: 'active'];
+        $status = $this->input->get('status');
+        $filters = [];
+        if ($status !== null && $status !== '' && $status !== 'all') {
+            $filters['status'] = $status;
+        } elseif ($status === null) {
+            $filters['status'] = 'active';
+        }
         if ($cat = $this->input->get('category_id')) $filters['category_id'] = $cat;
         if ($s = $this->input->get('search')) $filters['search'] = $s;
         
         $page = max(1, $this->input->get('page') ?: 1);
-        $limit = min(50, $this->input->get('limit') ?: 20);
+        $limit = min(500, $this->input->get('limit') ?: 20);
         $offset = ($page - 1) * $limit;
         
         $reports = $this->report_model->getAll($limit, $offset, $filters);

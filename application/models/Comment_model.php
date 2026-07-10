@@ -10,7 +10,7 @@ class Comment_model extends CI_Model {
     }
     
     public function getByReport($reportId) {
-        $this->db->select('comments.*, users.name as user_name, users.avatar');
+        $this->db->select('comments.*, users.name as user_name');
         $this->db->join('users', 'users.id = comments.user_id');
         $this->db->where('comments.report_id', $reportId);
         $this->db->order_by('comments.created_at', 'ASC');

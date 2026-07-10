@@ -7,22 +7,32 @@
         <div class="nav-links">
             <a href="#features">Fitur</a>
             <a href="#stats">Statistik</a>
-            <a href="<?= site_url('login') ?>" class="btn btn-primary btn-sm">Masuk</a>
-            <a href="<?= site_url('register') ?>" class="btn btn-secondary btn-sm">Daftar</a>
+            <a href="<?= site_url('pages/about') ?>">Tentang Kami</a>
+            <a href="<?= site_url('pages/contact') ?>">Kontak</a>
+            <a href="<?= site_url('login') ?>" class="btn btn-primary btn-sm" style="justify-content:center;text-align:center;">Masuk</a>
+            <a href="<?= site_url('register') ?>" class="btn btn-secondary btn-sm" style="justify-content:center;text-align:center;">Daftar</a>
         </div>
     </nav>
 
     <section class="hero">
-        <i class="fas fa-wheelchair" style="font-size:3rem;margin-bottom:1rem;opacity:0.9;"></i>
-        <h1>Peta Menuju Aksesibilitas yang Setara</h1>
-        <p>Laporkan hambatan aksesibilitas di ruang publik dan bantu penyandang disabilitas bergerak dengan aman. Bersama-sama kita ciptakan kota yang inklusif.</p>
-        <div class="hero-buttons">
-            <a href="<?= site_url('login') ?>" class="btn btn-primary btn-lg">
-                <i class="fas fa-map"></i> Lihat Peta
-            </a>
-            <a href="<?= site_url('register') ?>" class="btn btn-secondary btn-lg">
-                <i class="fas fa-flag"></i> Laporkan Sekarang
-            </a>
+        <div class="hero-slideshow">
+            <div class="hero-slide active" style="background:linear-gradient(135deg, #1A365D 0%, #2B6CB0 100%);"></div>
+            <div class="hero-slide" style="background:linear-gradient(135deg, #2B6CB0 0%, #38A169 100%);"></div>
+            <div class="hero-slide" style="background:linear-gradient(135deg, #38A169 0%, #2B6CB0 100%);"></div>
+            <div class="hero-slide" style="background:linear-gradient(135deg, #ED8936 0%, #1A365D 100%);"></div>
+        </div>
+        <div class="hero-content">
+            <i class="fas fa-map-location-dot" style="font-size:3rem;margin-bottom:1rem;opacity:0.9;"></i>
+            <h1>Peta Menuju Aksesibilitas yang Setara</h1>
+            <p>Laporkan hambatan aksesibilitas di ruang publik dan bantu penyandang disabilitas bergerak dengan aman. Bersama-sama kita ciptakan kota yang inklusif.</p>
+            <div class="hero-buttons">
+                <a href="<?= site_url('peta') ?>" class="btn btn-primary btn-lg">
+                    <i class="fas fa-map"></i> Lihat Peta
+                </a>
+                <a href="<?= site_url('login') ?>" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-flag"></i> Laporkan Sekarang
+                </a>
+            </div>
         </div>
     </section>
 </div>
@@ -39,11 +49,7 @@
             <h3>Pelaporan Mudah</h3>
             <p>Laporkan hambatan dalam 2 menit. Cukup pilih lokasi di peta, upload foto, dan deskripsikan kondisinya.</p>
         </div>
-        <div class="feature-card">
-            <div class="icon"><i class="fas fa-brain"></i></div>
-            <h3>AI Deteksi Duplikasi</h3>
-            <p>Sistem cerdas berbasis AI mencegah data ganda dengan akurasi di atas 90% melalui teknologi embedding.</p>
-        </div>
+
         <div class="feature-card">
             <div class="icon"><i class="fas fa-chart-bar"></i></div>
             <h3>Data untuk Kebijakan</h3>
@@ -79,6 +85,17 @@
 </footer>
 
 <script>
+// Hero Slideshow
+const slides = document.querySelectorAll('.hero-slide');
+let currentSlide = 0;
+if (slides.length > 0) {
+    setInterval(() => {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }, 4000);
+}
+
 function animateCounter(element, target, duration = 2000) {
     if (!element) return;
     let start = 0;

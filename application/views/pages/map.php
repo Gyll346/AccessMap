@@ -56,7 +56,7 @@ function loadReports() {
     const status = document.getElementById('filterStatus').value;
     let url = '<?= base_url('api/reports') ?>?limit=200';
     if (cat) url += '&category_id=' + cat;
-    if (status) url += '&status=' + status;
+    url += '&status=' + encodeURIComponent(status);
 
     fetch(url)
         .then(r => r.json())

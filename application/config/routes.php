@@ -1,8 +1,14 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-// Landing Page
+// Public Pages
 $route['default_controller'] = 'Landing';
+$route['peta'] = 'Public_map/index';
+$route['public-map'] = 'Public_map/index';
+$route['tentang'] = 'Pages/about';
+$route['pages/about'] = 'Pages/about';
+$route['kontak'] = 'Pages/contact';
+$route['pages/contact'] = 'Pages/contact';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
 
@@ -29,6 +35,7 @@ $route['admin/manage-reports'] = 'Dashboard/manage_reports';
 $route['admin/manage-users'] = 'Dashboard/manage_users';
 $route['admin/statistics'] = 'Dashboard/statistics';
 $route['admin/export'] = 'Dashboard/export_data';
+$route['admin/export-csv'] = 'Dashboard/export_csv';
 
 // API Routes
 $route['api/auth/register'] = 'api/Auth/register';

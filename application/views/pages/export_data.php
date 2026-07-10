@@ -6,7 +6,7 @@
         <div class="alert alert-info">
             <i class="fas fa-info-circle"></i> Export data laporan dalam format CSV yang dapat dibuka di Microsoft Excel atau Google Sheets.
         </div>
-        <form method="GET" action="<?= base_url('api/admin/export') ?>" style="max-width:500px;">
+        <form method="GET" action="<?= site_url('admin/export-csv') ?>" style="max-width:500px;">
             <div class="form-group">
                 <label>Filter Status</label>
                 <select name="status" class="form-control">
@@ -25,7 +25,7 @@
                 <label>Sampai Tanggal</label>
                 <input type="date" name="date_to" class="form-control">
             </div>
-            <button type="submit" class="btn btn-primary" onclick="this.form.action=this.form.action+'?token='+localStorage.getItem('token')">
+            <button type="submit" class="btn btn-primary">
                 <i class="fas fa-file-csv"></i> Export CSV
             </button>
         </form>

@@ -10,7 +10,6 @@ class Auth extends CI_Controller {
     }
     
     public function login() {
-        // If already logged in, redirect to dashboard
         if ($this->session->userdata('logged_in')) {
             redirect('dashboard');
         }
@@ -31,7 +30,6 @@ class Auth extends CI_Controller {
                         redirect('auth/login');
                     }
                     
-                    // Set session
                     $session_data = array(
                         'user_id' => $user['id'],
                         'name' => $user['name'],
@@ -40,8 +38,6 @@ class Auth extends CI_Controller {
                         'logged_in' => TRUE
                     );
                     $this->session->set_userdata($session_data);
-                    
-                    // Update last login
                     $this->user_model->update($user['id'], ['last_login' => date('Y-m-d H:i:s')]);
                     
                     redirect('dashboard');
@@ -81,17 +77,9 @@ class Auth extends CI_Controller {
                 $userId = $this->user_model->create($data);
                 
                 if ($userId) {
-                    $session_data = array(
-                        'user_id' => $userId,
-                        'name' => $data['name'],
-                        'email' => $data['email'],
-                        'role' => 'user',
-                        'logged_in' => TRUE
-                    );
-                    $this->session->set_userdata($session_data);
-                    
-                    $this->session->set_flashdata('success', 'Registrasi berhasil!');
-                    redirect('dashboard');
+                    // Redirect to login instead of auto-login
+                    $this->session->set_flashdata('success', 'Registrasi berhasil! Silakan login.');
+                    redirect('auth/login');
                 } else {
                     $this->session->set_flashdata('error', 'Gagal mendaftarkan pengguna.');
                 }
@@ -105,6 +93,6 @@ class Auth extends CI_Controller {
     
     public function logout() {
         $this->session->sess_destroy();
-        redirect('auth/login');
+        redirect('/'); // Redirect to landing page
     }
 }

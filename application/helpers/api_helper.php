@@ -10,6 +10,13 @@ if (!function_exists('getAuthorizationToken')) {
                 return $parts[1];
             }
         }
+        $CI =& get_instance();
+        if ($token = $CI->input->get('token')) {
+            return $token;
+        }
+        if ($token = $CI->input->post('token')) {
+            return $token;
+        }
         return null;
     }
 }
@@ -53,6 +60,18 @@ if (!function_exists('requireAdmin')) {
             $CI =& get_instance();
             $CI->load->library('response');
             $CI->response->forbidden('Akses hanya untuk administrator');
+        }
+        return $payload;
+    }
+}
+
+if (!function_exists('requireAdminOrManager')) {
+    function requireAdminOrManager() {
+        $payload = requireAuth();
+        if (!in_array($payload['role'], array('admin', 'superadmin', 'manager'))) {
+            $CI =& get_instance();
+            $CI->load->library('response');
+            $CI->response->forbidden('Akses hanya untuk administrator atau manager');
         }
         return $payload;
     }

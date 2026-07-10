@@ -17,7 +17,7 @@ class Report_model extends CI_Model {
         $this->db->select('reports.*, categories.name as category_name, categories.icon as category_icon, categories.color as category_color, categories.for_disability, users.name as user_name');
         $this->db->join('categories', 'categories.id = reports.category_id');
         $this->db->join('users', 'users.id = reports.user_id');
-        return $this->db->get_where($this->table . '.id', $id)->row_array();
+        return $this->db->get_where($this->table, ['reports.id' => $id])->row_array();
     }
     
     public function update($id, $data) {
@@ -43,6 +43,9 @@ class Report_model extends CI_Model {
             $this->db->or_like('reports.description', $filters['search']);
             $this->db->or_like('reports.address', $filters['search']);
             $this->db->group_end();
+        }
+        if (!empty($filters['reporter'])) {
+            $this->db->like('users.name', $filters['reporter']);
         }
         if (!empty($filters['is_ai_flagged'])) $this->db->where('reports.is_ai_flagged', true);
         if (!empty($filters['date_from'])) $this->db->where('reports.created_at >=', $filters['date_from'] . ' 00:00:00');

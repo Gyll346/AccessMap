@@ -12,8 +12,11 @@
         <div class="alert alert-success"><?= $this->session->flashdata('success') ?></div>
         <?php endif; ?>
         
+        <h2 style="text-align:center;margin-bottom:2rem;color:var(--primary);">
+            <?= $page === 'login' ? 'Masuk ke AccessMap' : 'Daftar AccessMap' ?>
+        </h2>
+        
         <?php if ($page === 'login'): ?>
-        <h2>Masuk ke AccessMap</h2>
         <form method="POST" action="<?= site_url('auth/login') ?>">
             <div class="form-group">
                 <label>Email</label>
@@ -23,13 +26,12 @@
                 <label>Password</label>
                 <input type="password" name="password" class="form-control" placeholder="password" required>
             </div>
-            <button type="submit" class="btn btn-primary w-full">Masuk</button>
+            <button type="submit" class="btn btn-primary w-full" style="justify-content:center;text-align:center;">Masuk</button>
             <div class="auth-link">
                 Belum punya akun? <a href="<?= site_url('register') ?>">Daftar</a>
             </div>
         </form>
         <?php else: ?>
-        <h2>Daftar AccessMap</h2>
         <form method="POST" action="<?= site_url('auth/register') ?>">
             <div class="form-group">
                 <label>Nama Lengkap</label>
@@ -57,12 +59,18 @@
                     <option value="lainnya">Lainnya</option>
                 </select>
             </div>
-            <button type="submit" class="btn btn-primary w-full">Daftar</button>
+            <button type="submit" class="btn btn-primary w-full" style="justify-content:center;text-align:center;">Daftar</button>
             <div class="auth-link">
                 Sudah punya akun? <a href="<?= site_url('login') ?>">Masuk</a>
             </div>
         </form>
         <?php endif; ?>
+        
+        <div style="text-align:center;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+            <a href="<?= site_url() ?>" style="color:var(--secondary);text-decoration:none;font-size:0.9rem;">
+                <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+            </a>
+        </div>
     </div>
 </div>
 <?php $this->load->view('components/footer'); ?>

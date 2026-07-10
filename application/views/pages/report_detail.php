@@ -36,6 +36,15 @@
             <p style="line-height:1.8;"><?= nl2br(htmlspecialchars($report['description'])) ?></p>
         </div>
 
+        <?php if (!empty($report['media'])): ?>
+        <div style="margin-bottom:1.5rem;">
+            <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.5rem;">Foto</p>
+            <?php foreach ($report['media'] as $m): ?>
+            <img src="<?= base_url($m['file_path']) ?>" alt="<?= htmlspecialchars($m['file_name']) ?>" style="max-width:100%;max-height:300px;border-radius:8px;margin-bottom:0.5rem;">
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+
         <div style="margin-bottom:1.5rem;">
             <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.5rem;">Lokasi</p>
             <p><i class="fas fa-map-pin"></i> <?= htmlspecialchars($report['address'] ?? 'Tidak ada alamat') ?></p>
@@ -46,6 +55,17 @@
         <?php if ($report['is_ai_flagged']): ?>
         <div class="alert alert-warning">
             <i class="fas fa-robot"></i> Laporan ini terdeteksi sebagai potensi duplikat oleh AI (skor kemiripan: <?= $report['similarity_score'] ?>). Menunggu verifikasi admin.
+        </div>
+        <?php endif; ?>
+        
+        <?php if (!empty($report['admin_notes']) && $report['admin_notes'] !== 'reviewed'): ?>
+        <div class="card" style="border:2px solid var(--secondary);margin-bottom:1.5rem;">
+            <div class="card-header">
+                <h3 style="color:var(--secondary);"><i class="fas fa-robot"></i> Rekomendasi Perbaikan AI</h3>
+            </div>
+            <div class="card-body" style="white-space:pre-line;line-height:1.8;">
+                <?= $report['admin_notes'] ?>
+            </div>
         </div>
         <?php endif; ?>
 
