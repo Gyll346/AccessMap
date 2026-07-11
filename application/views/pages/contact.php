@@ -14,9 +14,11 @@
     </nav>
 
     <section class="hero" style="padding:4rem 2rem 3rem;">
-        <i class="fas fa-envelope" style="font-size:3rem;margin-bottom:1rem;opacity:0.9;"></i>
-        <h1>Kontak Kami</h1>
-        <p>Punya pertanyaan, saran, atau ingin berkolaborasi? Hubungi kami!</p>
+        <div class="hero-content">
+            <i class="fas fa-envelope" style="font-size:3rem;margin-bottom:1rem;opacity:0.9;"></i>
+            <h1>Kontak Kami</h1>
+            <p>Punya pertanyaan, saran, atau ingin berkolaborasi? Hubungi kami!</p>
+        </div>
     </section>
 </div>
 

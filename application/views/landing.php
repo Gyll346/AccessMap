@@ -15,12 +15,6 @@
     </nav>
 
     <section class="hero">
-        <div class="hero-slideshow">
-            <div class="hero-slide active" style="background:linear-gradient(135deg, #1A365D 0%, #2B6CB0 100%);"></div>
-            <div class="hero-slide" style="background:linear-gradient(135deg, #2B6CB0 0%, #38A169 100%);"></div>
-            <div class="hero-slide" style="background:linear-gradient(135deg, #38A169 0%, #2B6CB0 100%);"></div>
-            <div class="hero-slide" style="background:linear-gradient(135deg, #ED8936 0%, #1A365D 100%);"></div>
-        </div>
         <div class="hero-content">
             <i class="fas fa-map-location-dot" style="font-size:3rem;margin-bottom:1rem;opacity:0.9;"></i>
             <h1>Peta Menuju Aksesibilitas yang Setara</h1>

@@ -14,9 +14,11 @@
     </nav>
 
     <section class="hero" style="padding:3rem 2rem 2rem;">
-        <i class="fas fa-map" style="font-size:2.5rem;margin-bottom:1rem;opacity:0.9;"></i>
-        <h1>Peta Aksesibilitas</h1>
-        <p>Lihat kondisi aksesibilitas di ruang publik secara real-time</p>
+        <div class="hero-content">
+            <i class="fas fa-map" style="font-size:2.5rem;margin-bottom:1rem;opacity:0.9;"></i>
+            <h1>Peta Aksesibilitas</h1>
+            <p>Lihat kondisi aksesibilitas di ruang publik secara real-time</p>
+        </div>
     </section>
 </div>
 

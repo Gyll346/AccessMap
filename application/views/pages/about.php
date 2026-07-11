@@ -14,9 +14,11 @@
     </nav>
 
     <section class="hero" style="padding:4rem 2rem 3rem;">
-        <i class="fas fa-building" style="font-size:3rem;margin-bottom:1rem;opacity:0.9;"></i>
-        <h1>Tentang AccessMap</h1>
-        <p>Platform pemetaan aksesibilitas publik berbasis crowdsourcing dan AI</p>
+        <div class="hero-content">
+            <i class="fas fa-building" style="font-size:3rem;margin-bottom:1rem;opacity:0.9;"></i>
+            <h1>Tentang AccessMap</h1>
+            <p>Platform pemetaan aksesibilitas publik berbasis crowdsourcing dan AI</p>
+        </div>
     </section>
 </div>
 
