@@ -16,6 +16,7 @@ class Dashboard extends CI_Controller {
             'comment_model',
             'history_model',
             'duplication_model',
+            'embedding_model',
         ]);
     }
     
@@ -249,8 +250,8 @@ class Dashboard extends CI_Controller {
             redirect('admin/duplicate-verification');
         }
         
-        // Get active reports that need recommendations (not yet reviewed)
-        $allReports = $this->report_model->getAll(null, 0, ['status' => 'active']);
+        // Get ALL reports that need recommendations (not yet reviewed)
+        $allReports = $this->report_model->getAll(null, 0, []);
         $pending = array();
         foreach ($allReports as $r) {
             if ($r['admin_notes'] !== 'reviewed') {
